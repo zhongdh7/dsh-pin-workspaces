@@ -21,7 +21,7 @@
 
 ## 配色怎么来的
 
-置顶行的强调色由浏览器半侧注入一段样式表实现：选择器是 `[data-row-key="workspace:<工作区 id>"]`，颜色取主题 token `--dsw-alias-state-business-primary`（跟随浅色/深色主题）。`data-row-key` 是侧栏工作区行的现有标记，不是公开契约；DSH 大版本升级后若这个标记变了，配色会失效，需要跟着改选择器（不影响置顶本身）。
+置顶行的强调色由浏览器半侧注入一段样式表实现：选择器是 `:root [data-row-key="workspace:<工作区 id>"]`，颜色取主题 token `--dsw-alias-state-business-primary`（跟随浅色/深色主题）。`data-row-key` 是侧栏工作区行的现有标记，不是公开契约；DSH 大版本升级后若这个标记变了，配色会失效，需要跟着改选择器（不影响置顶本身）。`:root` 前缀用来提高选择器权重：DSH 0.3 在客户端插件启动后才注入核心样式，`.projectRow` 的同权重颜色规则原本会因写入更晚而覆盖插件配色。
 
 ## 已知限制
 

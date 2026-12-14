@@ -128,7 +128,8 @@ test('浏览器半侧：登记 factory，注册菜单与设置页，能真实切
   assert.deepEqual(pinned, ['ws-2'])
   assert.equal(notices.at(-1).success, true)
   assert.match(notices.at(-1).text, /dshPinWorkspaces\.pinned/)
-  assert.match(styleNodes[0].textContent, /\[data-row-key="workspace:ws-2"\]/)
+  // DSH 0.3 的核心样式在插件样式之后写入，选择器要带 :root 提高权重，避免同权重被覆盖。
+  assert.match(styleNodes[0].textContent, /:root \[data-row-key="workspace:ws-2"\]/)
   assert.match(styleNodes[0].textContent, /--dsw-alias-state-business-primary/)
 
   // 设置页：渲染一次，能看到标题与置顶项，并点得动「取消置顶」。
