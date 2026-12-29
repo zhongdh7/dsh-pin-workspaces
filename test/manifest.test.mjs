@@ -15,6 +15,11 @@ test('package.json is BOM-free valid JSON', () => {
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
 })
 
+test('manifest declares compatibility with the DSH 0.4 runtime series', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.engines.dsh, '>=0.2.0 <0.5.0')
+})
+
 test('cordis.patch.yml is BOM-free and declares the plugin row', () => {
   const bytes = readFileSync(new URL('../cordis.patch.yml', import.meta.url))
   const hasBom = bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF
